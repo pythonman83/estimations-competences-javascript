@@ -1,0 +1,1339 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="15 exercices JavaScript progressifs : du débutant à l'opérationnel. Formation BLOCKCHAIN MODE 83 Draguignan.">
+    <meta name="keywords" content="JavaScript, exercices, débutant, intermédiaire, avancé, opérationnel, formation, blockchain, MODE 83">
+    <meta name="author" content="Jean-Claude Lugo - MODE 83">
+    <meta name="theme-color" content="#0ea5e9">
+    <meta name="robots" content="index, follow">
+
+    <!-- Open Graph / SEO Social -->
+    <meta property="og:title" content="15 Exercices JavaScript - Formation BLOCKCHAIN MODE 83">
+    <meta property="og:description" content="15 exercices JavaScript progressifs : du débutant à l'opérationnel. Formation BLOCKCHAIN MODE 83 Draguignan.">
+    <meta property="og:type" content="website">
+    <meta property="og:locale" content="fr_FR">
+
+    <!-- Canonical -->
+    <link rel="canonical" href="https://mode83.fr/exercices-javascript/">
+
+    <!-- Favicon SVG inline -->
+    <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Ctext y='.9em' font-size='90'%3E📝%3C/text%3E%3C/svg%3E">
+
+    <title>15 Exercices JavaScript - Formation BLOCKCHAIN MODE 83</title>
+
+    <!-- JSON-LD Structured Data -->
+    <script type="application/ld+json">
+    {
+        "@context": "https://schema.org",
+        "@type": "Course",
+        "name": "15 Exercices JavaScript - Formation BLOCKCHAIN",
+        "description": "15 exercices JavaScript progressifs du débutant au niveau opérationnel pour la formation BLOCKCHAIN.",
+        "provider": {
+            "@type": "Organization",
+            "name": "MODE 83",
+            "address": {
+                "@type": "PostalAddress",
+                "addressLocality": "Draguignan",
+                "addressCountry": "FR"
+            }
+        },
+        "educationalLevel": "Beginner to Advanced",
+        "inLanguage": "fr",
+        "author": {
+            "@type": "Person",
+            "name": "Jean-Claude Lugo"
+        }
+    }
+    </script>
+
+    <style>
+        /* =====================================================
+           RESET & VARIABLES
+           ===================================================== */
+        *, *::before, *::after {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        :root {
+            --primary: #0ea5e9;
+            --primary-light: #7dd3fc;
+            --secondary: #a78bfa;
+            --success: #6ee7b7;
+            --warning: #fde68a;
+            --danger: #fca5a5;
+            --dark: #0f172a;
+            --dark-mid: #1e293b;
+            --text-primary: #f1f5f9;
+            --text-secondary: #e2e8f0;
+            --text-muted: #cbd5e1;
+            --glass-bg: rgba(255, 255, 255, 0.06);
+            --glass-border: rgba(255, 255, 255, 0.12);
+            --font-stack: system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+        }
+
+        /* =====================================================
+           BASE
+           ===================================================== */
+        html {
+            scroll-behavior: smooth;
+        }
+
+        body {
+            font-family: var(--font-stack);
+            background: linear-gradient(135deg, var(--dark) 0%, var(--dark-mid) 100%);
+            color: var(--text-primary);
+            line-height: 1.6;
+            padding: 2rem 0;
+            min-height: 100vh;
+            -webkit-font-smoothing: antialiased;
+        }
+
+        /* =====================================================
+           SKIP LINK (Accessibilité)
+           ===================================================== */
+        .skip-link {
+            position: absolute;
+            top: -100%;
+            left: 1rem;
+            background: var(--primary);
+            color: #fff;
+            padding: 0.75rem 1.5rem;
+            border-radius: 0 0 0.5rem 0.5rem;
+            font-weight: 700;
+            text-decoration: none;
+            z-index: 10000;
+            transition: top 0.2s ease;
+        }
+
+        .skip-link:focus {
+            top: 0;
+        }
+
+        /* =====================================================
+           CONTAINER
+           ===================================================== */
+        .container {
+            width: 100%;
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 1rem;
+        }
+
+        /* =====================================================
+           HEADER
+           ===================================================== */
+        .header {
+            background: linear-gradient(135deg, var(--primary), #8b5cf6);
+            padding: 3rem 2rem;
+            border-radius: 1rem;
+            margin-bottom: 3rem;
+            text-align: center;
+            box-shadow: 0 10px 40px rgba(14, 165, 233, 0.3);
+        }
+
+        .header h1 {
+            color: #fff;
+            font-size: clamp(2rem, 5vw, 3rem);
+            font-weight: 800;
+            margin-bottom: 1rem;
+            text-shadow: 0 2px 10px rgba(0, 0, 0, 0.2);
+        }
+
+        .header p {
+            color: rgba(255, 255, 255, 0.95);
+            font-size: clamp(1rem, 3vw, 1.2rem);
+        }
+
+        /* =====================================================
+           NAVIGATION
+           ===================================================== */
+        .nav-pills {
+            background: var(--glass-bg);
+            border: 1px solid var(--glass-border);
+            padding: 1rem;
+            border-radius: 1rem;
+            margin-bottom: 2rem;
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: center;
+            gap: 0.5rem;
+            list-style: none;
+        }
+
+        .nav-link {
+            display: inline-block;
+            color: var(--text-secondary);
+            border-radius: 0.5rem;
+            padding: 0.75rem 1.5rem;
+            font-weight: 600;
+            text-decoration: none;
+            border: 2px solid transparent;
+            background: none;
+            cursor: pointer;
+            font-size: 1rem;
+            font-family: inherit;
+            transition: background 0.3s ease, color 0.3s ease;
+        }
+
+        .nav-link:hover,
+        .nav-link:focus-visible {
+            background: rgba(14, 165, 233, 0.2);
+            color: var(--primary-light);
+        }
+
+        .nav-link:focus-visible {
+            outline: 3px solid var(--primary);
+            outline-offset: 2px;
+        }
+
+        .nav-link[aria-current="true"] {
+            background: linear-gradient(135deg, var(--primary), #8b5cf6);
+            color: #fff;
+        }
+
+        /* =====================================================
+           EXERCISE CARDS
+           ===================================================== */
+        .exercise-card {
+            background: var(--glass-bg);
+            border: 2px solid var(--glass-border);
+            border-radius: 1rem;
+            padding: 2rem;
+            margin-bottom: 2rem;
+            transition: transform 0.3s ease, border-color 0.3s ease, box-shadow 0.3s ease;
+        }
+
+        .exercise-card:hover {
+            transform: translateY(-5px);
+            border-color: var(--primary);
+            box-shadow: 0 10px 40px rgba(14, 165, 233, 0.15);
+        }
+
+        .exercise-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 1.5rem;
+            flex-wrap: wrap;
+            gap: 1rem;
+        }
+
+        .exercise-number {
+            background: linear-gradient(135deg, var(--primary), #8b5cf6);
+            color: #fff;
+            width: 50px;
+            height: 50px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-weight: 800;
+            font-size: 1.3rem;
+            flex-shrink: 0;
+            box-shadow: 0 4px 16px rgba(14, 165, 233, 0.3);
+        }
+
+        .exercise-title {
+            flex: 1;
+            margin: 0 1rem;
+        }
+
+        .exercise-title h2 {
+            color: var(--primary-light);
+            font-size: 1.5rem;
+            font-weight: 700;
+            margin-bottom: 0.25rem;
+        }
+
+        .exercise-title p {
+            color: var(--text-muted);
+            font-size: 0.95rem;
+        }
+
+        /* =====================================================
+           BADGES — Contraste WCAG AA sur fond sombre
+           ===================================================== */
+        .badge-level {
+            padding: 0.5rem 1rem;
+            border-radius: 2rem;
+            font-weight: 700;
+            font-size: 0.85rem;
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+            white-space: nowrap;
+        }
+
+        .level-debutant {
+            background: rgba(110, 231, 183, 0.15);
+            color: var(--success);
+            border: 2px solid var(--success);
+        }
+
+        .level-intermediaire {
+            background: rgba(253, 230, 138, 0.15);
+            color: var(--warning);
+            border: 2px solid var(--warning);
+        }
+
+        .level-avance {
+            background: rgba(252, 165, 165, 0.15);
+            color: var(--danger);
+            border: 2px solid var(--danger);
+        }
+
+        .level-operationnel {
+            background: rgba(167, 139, 250, 0.15);
+            color: var(--secondary);
+            border: 2px solid var(--secondary);
+        }
+
+        /* =====================================================
+           EXERCISE CONTENT
+           ===================================================== */
+        .exercise-description {
+            color: var(--text-secondary);
+            font-size: 1.05rem;
+            line-height: 1.8;
+            margin-bottom: 1.5rem;
+        }
+
+        .exercise-section {
+            background: rgba(0, 0, 0, 0.2);
+            padding: 1.5rem;
+            border-radius: 0.5rem;
+            margin-bottom: 1.5rem;
+        }
+
+        .exercise-section--objectives {
+            border-left: 4px solid var(--primary);
+        }
+
+        .exercise-section--requirements {
+            border-left: 4px solid var(--warning);
+        }
+
+        .exercise-section--bonus {
+            border-left: 4px solid var(--secondary);
+        }
+
+        .exercise-section h4 {
+            font-size: 1.1rem;
+            font-weight: 700;
+            margin-bottom: 1rem;
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+        }
+
+        .exercise-section--objectives h4 {
+            color: var(--primary-light);
+        }
+
+        .exercise-section--requirements h4 {
+            color: var(--warning);
+        }
+
+        .exercise-section--bonus h4 {
+            color: var(--secondary);
+        }
+
+        .exercise-section ul {
+            list-style: none;
+            padding: 0;
+        }
+
+        .exercise-section li {
+            color: var(--text-secondary);
+            padding: 0.5rem 0;
+            padding-left: 1.5rem;
+            position: relative;
+        }
+
+        .exercise-section--objectives li::before {
+            content: "✓";
+            position: absolute;
+            left: 0;
+            color: var(--primary-light);
+            font-weight: bold;
+        }
+
+        .exercise-section--requirements li::before {
+            content: "•";
+            position: absolute;
+            left: 0.15rem;
+            color: var(--warning);
+            font-weight: bold;
+            font-size: 1.4rem;
+            line-height: 1;
+        }
+
+        .exercise-section--bonus li::before {
+            content: "★";
+            position: absolute;
+            left: 0;
+            color: var(--secondary);
+            font-weight: bold;
+        }
+
+        /* =====================================================
+           SVG ICONS (inline)
+           ===================================================== */
+        .icon {
+            display: inline-block;
+            width: 1.1em;
+            height: 1.1em;
+            vertical-align: -0.15em;
+            fill: currentColor;
+        }
+
+        /* =====================================================
+           FOOTER
+           ===================================================== */
+        footer {
+            text-align: center;
+            padding: 3rem 2rem;
+            margin-top: 4rem;
+            border-top: 2px solid var(--glass-border);
+            color: var(--text-muted);
+        }
+
+        footer p {
+            margin: 0.5rem 0;
+            font-size: 1rem;
+        }
+
+        /* =====================================================
+           BOUTON RETOUR HAUT
+           ===================================================== */
+        .elevator-top {
+            position: fixed;
+            bottom: 2.2rem;
+            right: 2.2rem;
+            width: 56px;
+            height: 56px;
+            border-radius: 50%;
+            background: linear-gradient(135deg, var(--primary), #8b5cf6);
+            border: 2px solid rgba(255, 255, 255, 0.2);
+            box-shadow: 0 8px 32px rgba(14, 165, 233, 0.4);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            cursor: pointer;
+            opacity: 0;
+            visibility: hidden;
+            transform: translateY(20px);
+            transition: opacity 0.4s ease, transform 0.4s ease, box-shadow 0.3s ease, visibility 0.4s;
+            z-index: 9999;
+            color: #fff;
+            font-size: 0;
+            padding: 0;
+            font-family: inherit;
+        }
+
+        .elevator-top:focus-visible {
+            outline: 3px solid var(--primary-light);
+            outline-offset: 3px;
+        }
+
+        .elevator-top.visible {
+            opacity: 1;
+            visibility: visible;
+            transform: translateY(0);
+        }
+
+        .elevator-top .icon-arrow {
+            width: 24px;
+            height: 24px;
+            fill: #fff;
+            filter: drop-shadow(0 1px 2px rgba(0, 0, 0, 0.3));
+        }
+
+        .elevator-top:hover {
+            box-shadow: 0 12px 48px rgba(14, 165, 233, 0.6), 0 0 0 6px rgba(14, 165, 233, 0.15);
+            transform: translateY(-3px);
+        }
+
+        .elevator-top:active {
+            transform: translateY(-1px);
+        }
+
+        /* =====================================================
+           SCROLLBAR CHROME
+           ===================================================== */
+        ::-webkit-scrollbar {
+            width: 12px;
+        }
+
+        ::-webkit-scrollbar-track {
+            background: var(--dark);
+        }
+
+        ::-webkit-scrollbar-thumb {
+            background: linear-gradient(135deg, var(--primary), #8b5cf6);
+            border-radius: 10px;
+            border: 3px solid var(--dark);
+            height: 85px;
+        }
+
+        ::-webkit-scrollbar-thumb:hover {
+            background: linear-gradient(135deg, #8b5cf6, var(--primary));
+        }
+
+        /* =====================================================
+           ANIMATIONS SÛRES POUR LIGHTHOUSE
+           =====================================================
+           IMPORTANT : Aucune animation CSS ne touche opacity.
+           Tous les éléments sont TOUJOURS visibles (opacity: 1).
+           L'animation scroll utilise uniquement transform
+           et est déclenchée par IntersectionObserver en JS.
+           ===================================================== */
+        .reveal {
+            transform: translateY(30px);
+            transition: transform 0.6s cubic-bezier(0.16, 1, 0.3, 1);
+        }
+
+        .reveal.revealed {
+            transform: translateY(0);
+        }
+
+        /* =====================================================
+           RESPONSIVE
+           ===================================================== */
+        @media (max-width: 768px) {
+            body { padding: 1rem 0; }
+            .header { padding: 2rem 1rem; }
+            .exercise-card { padding: 1.5rem; }
+            .exercise-header { flex-direction: column; align-items: flex-start; }
+            .exercise-title { margin: 0.5rem 0; }
+            .nav-pills { padding: 0.5rem; }
+            .nav-link { padding: 0.5rem 1rem; font-size: 0.9rem; }
+            .elevator-top { bottom: 1.5rem; right: 1.5rem; width: 50px; height: 50px; }
+        }
+
+        /* =====================================================
+           FOCUS VISIBLE & REDUCED MOTION
+           ===================================================== */
+        *:focus-visible {
+            outline: 3px solid var(--primary);
+            outline-offset: 2px;
+        }
+
+        @media (prefers-reduced-motion: reduce) {
+            *, *::before, *::after {
+                animation-duration: 0.01ms !important;
+                transition-duration: 0.01ms !important;
+            }
+            html { scroll-behavior: auto; }
+            .reveal { transform: none; }
+        }
+    </style>
+</head>
+<body>
+
+    <!-- Skip link accessibilité clavier -->
+    <a href="#main-content" class="skip-link">Aller au contenu principal</a>
+
+    <div class="container">
+
+        <!-- Header -->
+        <header class="header reveal">
+            <h1>📝JavaScript - Évaluation des connaissances</h1>
+            <p>Du débutant au niveau opérationnel — Formation BLOCKCHAIN MODE 83</p>
+        </header>
+
+        <!-- Navigation Filtres -->
+        <nav aria-label="Filtrer les exercices par niveau">
+            <ul class="nav-pills reveal" role="list">
+                <li><button class="nav-link" aria-current="true" data-filter="tous" type="button">Tous les exercices</button></li>
+                <li><button class="nav-link" aria-current="false" data-filter="debutant" type="button">Débutant</button></li>
+                <li><button class="nav-link" aria-current="false" data-filter="intermediaire" type="button">Intermédiaire</button></li>
+                <li><button class="nav-link" aria-current="false" data-filter="avance" type="button">Avancé</button></li>
+                <li><button class="nav-link" aria-current="false" data-filter="operationnel" type="button">Opérationnel</button></li>
+            </ul>
+        </nav>
+
+        <!-- Contenu principal -->
+        <main id="main-content">
+
+            <!-- ========== EXERCICE 1 — DÉBUTANT ========== -->
+            <article class="exercise-card reveal" data-level="debutant">
+                <div class="exercise-header">
+                    <div class="exercise-number" aria-hidden="true">1</div>
+                    <div class="exercise-title">
+                        <h2>Calculatrice simple</h2>
+                        <p>Addition, soustraction, multiplication, division</p>
+                    </div>
+                    <span class="badge-level level-debutant">Débutant</span>
+                </div>
+                <div class="exercise-description">Créez une calculatrice qui permet d'effectuer les 4 opérations de base entre deux nombres.</div>
+                <div class="exercise-section exercise-section--objectives">
+                    <h4><svg class="icon" aria-hidden="true" viewBox="0 0 16 16"><circle cx="8" cy="8" r="7" fill="none" stroke="currentColor" stroke-width="1.5"/><circle cx="8" cy="8" r="3"/></svg> Objectifs d'apprentissage</h4>
+                    <ul>
+                        <li>Comprendre les variables et les opérateurs</li>
+                        <li>Récupérer des valeurs d'inputs</li>
+                        <li>Afficher des résultats dans le DOM</li>
+                        <li>Gérer les événements click</li>
+                    </ul>
+                </div>
+                <div class="exercise-section exercise-section--requirements">
+                    <h4><svg class="icon" aria-hidden="true" viewBox="0 0 16 16"><path d="M2 3h12M2 6h12M2 9h9M2 12h6" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/></svg> Fonctionnalités requises</h4>
+                    <ul>
+                        <li>2 champs pour saisir les nombres</li>
+                        <li>4 boutons pour les opérations (+, -, ×, ÷)</li>
+                        <li>Affichage du résultat</li>
+                        <li>Gestion de la division par zéro</li>
+                    </ul>
+                </div>
+                <div class="exercise-section exercise-section--bonus">
+                    <h4><svg class="icon" aria-hidden="true" viewBox="0 0 16 16"><path d="M8 1l2.2 4.4L15 6.1l-3.5 3.4.8 4.9L8 12.2 3.7 14.4l.8-4.9L1 6.1l4.8-.7z" fill="currentColor"/></svg> Bonus</h4>
+                    <ul>
+                        <li>Ajouter un bouton « Clear » pour réinitialiser</li>
+                        <li>Ajouter le pourcentage et la puissance</li>
+                        <li>Historique des 5 derniers calculs</li>
+                    </ul>
+                </div>
+            </article>
+
+            <!-- ========== EXERCICE 2 — DÉBUTANT ========== -->
+            <article class="exercise-card reveal" data-level="debutant">
+                <div class="exercise-header">
+                    <div class="exercise-number" aria-hidden="true">2</div>
+                    <div class="exercise-title">
+                        <h2>Générateur de mot de passe</h2>
+                        <p>Création de mots de passe sécurisés</p>
+                    </div>
+                    <span class="badge-level level-debutant">Débutant</span>
+                </div>
+                <div class="exercise-description">Développez un générateur de mots de passe aléatoires avec options de complexité.</div>
+                <div class="exercise-section exercise-section--objectives">
+                    <h4><svg class="icon" aria-hidden="true" viewBox="0 0 16 16"><circle cx="8" cy="8" r="7" fill="none" stroke="currentColor" stroke-width="1.5"/><circle cx="8" cy="8" r="3"/></svg> Objectifs d'apprentissage</h4>
+                    <ul>
+                        <li>Manipuler les chaînes de caractères</li>
+                        <li>Utiliser Math.random()</li>
+                        <li>Gérer les checkboxes</li>
+                        <li>Créer des fonctions réutilisables</li>
+                    </ul>
+                </div>
+                <div class="exercise-section exercise-section--requirements">
+                    <h4><svg class="icon" aria-hidden="true" viewBox="0 0 16 16"><path d="M2 3h12M2 6h12M2 9h9M2 12h6" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/></svg> Fonctionnalités requises</h4>
+                    <ul>
+                        <li>Slider pour choisir la longueur (8-32 caractères)</li>
+                        <li>Options : Majuscules, Minuscules, Chiffres, Symboles</li>
+                        <li>Bouton « Générer »</li>
+                        <li>Affichage du mot de passe dans un input</li>
+                        <li>Indicateur de force (Faible, Moyen, Fort)</li>
+                    </ul>
+                </div>
+                <div class="exercise-section exercise-section--bonus">
+                    <h4><svg class="icon" aria-hidden="true" viewBox="0 0 16 16"><path d="M8 1l2.2 4.4L15 6.1l-3.5 3.4.8 4.9L8 12.2 3.7 14.4l.8-4.9L1 6.1l4.8-.7z" fill="currentColor"/></svg> Bonus</h4>
+                    <ul>
+                        <li>Bouton « Copier » avec feedback visuel</li>
+                        <li>Éviter les caractères ambigus (0, O, l, I)</li>
+                        <li>Sauvegarder les derniers mots de passe générés</li>
+                    </ul>
+                </div>
+            </article>
+
+            <!-- ========== EXERCICE 3 — DÉBUTANT ========== -->
+            <article class="exercise-card reveal" data-level="debutant">
+                <div class="exercise-header">
+                    <div class="exercise-number" aria-hidden="true">3</div>
+                    <div class="exercise-title">
+                        <h2>Chronomètre / Minuteur</h2>
+                        <p>Gestion du temps avec setInterval</p>
+                    </div>
+                    <span class="badge-level level-debutant">Débutant</span>
+                </div>
+                <div class="exercise-description">Créez un chronomètre avec départ, pause, reset et un minuteur avec compte à rebours.</div>
+                <div class="exercise-section exercise-section--objectives">
+                    <h4><svg class="icon" aria-hidden="true" viewBox="0 0 16 16"><circle cx="8" cy="8" r="7" fill="none" stroke="currentColor" stroke-width="1.5"/><circle cx="8" cy="8" r="3"/></svg> Objectifs d'apprentissage</h4>
+                    <ul>
+                        <li>Comprendre setInterval et clearInterval</li>
+                        <li>Gérer l'état de l'application (démarré/arrêté)</li>
+                        <li>Formater l'affichage du temps</li>
+                        <li>Manipuler les boutons et leur état</li>
+                    </ul>
+                </div>
+                <div class="exercise-section exercise-section--requirements">
+                    <h4><svg class="icon" aria-hidden="true" viewBox="0 0 16 16"><path d="M2 3h12M2 6h12M2 9h9M2 12h6" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/></svg> Fonctionnalités requises</h4>
+                    <ul>
+                        <li>Affichage MM:SS:MS</li>
+                        <li>Boutons Start, Pause, Reset</li>
+                        <li>Mode chronomètre (compte croissant)</li>
+                        <li>Mode minuteur (compte à rebours)</li>
+                    </ul>
+                </div>
+                <div class="exercise-section exercise-section--bonus">
+                    <h4><svg class="icon" aria-hidden="true" viewBox="0 0 16 16"><path d="M8 1l2.2 4.4L15 6.1l-3.5 3.4.8 4.9L8 12.2 3.7 14.4l.8-4.9L1 6.1l4.8-.7z" fill="currentColor"/></svg> Bonus</h4>
+                    <ul>
+                        <li>Bouton « Lap » pour enregistrer les tours</li>
+                        <li>Alerte sonore à la fin du minuteur</li>
+                        <li>Presets de minuteur (1 min, 5 min, 10 min)</li>
+                    </ul>
+                </div>
+            </article>
+
+            <!-- ========== EXERCICE 4 — DÉBUTANT ========== -->
+            <article class="exercise-card reveal" data-level="debutant">
+                <div class="exercise-header">
+                    <div class="exercise-number" aria-hidden="true">4</div>
+                    <div class="exercise-title">
+                        <h2>Liste de tâches (Todo List)</h2>
+                        <p>CRUD basique avec localStorage</p>
+                    </div>
+                    <span class="badge-level level-debutant">Débutant</span>
+                </div>
+                <div class="exercise-description">Développez une todo list simple pour ajouter, cocher et supprimer des tâches.</div>
+                <div class="exercise-section exercise-section--objectives">
+                    <h4><svg class="icon" aria-hidden="true" viewBox="0 0 16 16"><circle cx="8" cy="8" r="7" fill="none" stroke="currentColor" stroke-width="1.5"/><circle cx="8" cy="8" r="3"/></svg> Objectifs d'apprentissage</h4>
+                    <ul>
+                        <li>Créer et supprimer des éléments du DOM</li>
+                        <li>Gérer les événements sur éléments dynamiques</li>
+                        <li>Utiliser localStorage pour la persistance</li>
+                        <li>Manipuler des tableaux (push, filter, map)</li>
+                    </ul>
+                </div>
+                <div class="exercise-section exercise-section--requirements">
+                    <h4><svg class="icon" aria-hidden="true" viewBox="0 0 16 16"><path d="M2 3h12M2 6h12M2 9h9M2 12h6" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/></svg> Fonctionnalités requises</h4>
+                    <ul>
+                        <li>Input pour ajouter une tâche</li>
+                        <li>Affichage de la liste des tâches</li>
+                        <li>Checkbox pour marquer comme « complété »</li>
+                        <li>Bouton supprimer (icône poubelle)</li>
+                        <li>Sauvegarde dans localStorage</li>
+                    </ul>
+                </div>
+                <div class="exercise-section exercise-section--bonus">
+                    <h4><svg class="icon" aria-hidden="true" viewBox="0 0 16 16"><path d="M8 1l2.2 4.4L15 6.1l-3.5 3.4.8 4.9L8 12.2 3.7 14.4l.8-4.9L1 6.1l4.8-.7z" fill="currentColor"/></svg> Bonus</h4>
+                    <ul>
+                        <li>Filtres : Toutes / Actives / Complétées</li>
+                        <li>Compteur de tâches restantes</li>
+                        <li>Édition inline (double-click)</li>
+                        <li>Animations lors de l'ajout/suppression</li>
+                    </ul>
+                </div>
+            </article>
+
+            <!-- ========== EXERCICE 5 — DÉBUTANT ========== -->
+            <article class="exercise-card reveal" data-level="debutant">
+                <div class="exercise-header">
+                    <div class="exercise-number" aria-hidden="true">5</div>
+                    <div class="exercise-title">
+                        <h2>Jeu du nombre mystère</h2>
+                        <p>Deviner un nombre avec indices</p>
+                    </div>
+                    <span class="badge-level level-debutant">Débutant</span>
+                </div>
+                <div class="exercise-description">Créez un jeu où l'utilisateur doit deviner un nombre entre 1 et 100.</div>
+                <div class="exercise-section exercise-section--objectives">
+                    <h4><svg class="icon" aria-hidden="true" viewBox="0 0 16 16"><circle cx="8" cy="8" r="7" fill="none" stroke="currentColor" stroke-width="1.5"/><circle cx="8" cy="8" r="3"/></svg> Objectifs d'apprentissage</h4>
+                    <ul>
+                        <li>Utiliser les conditions (if/else)</li>
+                        <li>Générer des nombres aléatoires</li>
+                        <li>Compter les tentatives</li>
+                        <li>Donner des feedbacks à l'utilisateur</li>
+                    </ul>
+                </div>
+                <div class="exercise-section exercise-section--requirements">
+                    <h4><svg class="icon" aria-hidden="true" viewBox="0 0 16 16"><path d="M2 3h12M2 6h12M2 9h9M2 12h6" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/></svg> Fonctionnalités requises</h4>
+                    <ul>
+                        <li>Nombre aléatoire entre 1 et 100</li>
+                        <li>Input pour saisir la proposition</li>
+                        <li>Indications « Trop grand » / « Trop petit »</li>
+                        <li>Compteur de tentatives</li>
+                        <li>Message de victoire</li>
+                        <li>Bouton « Nouvelle partie »</li>
+                    </ul>
+                </div>
+                <div class="exercise-section exercise-section--bonus">
+                    <h4><svg class="icon" aria-hidden="true" viewBox="0 0 16 16"><path d="M8 1l2.2 4.4L15 6.1l-3.5 3.4.8 4.9L8 12.2 3.7 14.4l.8-4.9L1 6.1l4.8-.7z" fill="currentColor"/></svg> Bonus</h4>
+                    <ul>
+                        <li>Historique des tentatives</li>
+                        <li>Niveaux de difficulté (1-50, 1-100, 1-1000)</li>
+                        <li>Système de score basé sur les tentatives</li>
+                        <li>Meilleur score (localStorage)</li>
+                    </ul>
+                </div>
+            </article>
+
+            <!-- ========== EXERCICE 6 — INTERMÉDIAIRE ========== -->
+            <article class="exercise-card reveal" data-level="intermediaire">
+                <div class="exercise-header">
+                    <div class="exercise-number" aria-hidden="true">6</div>
+                    <div class="exercise-title">
+                        <h2>Quiz interactif</h2>
+                        <p>Questions à choix multiples avec score</p>
+                    </div>
+                    <span class="badge-level level-intermediaire">Intermédiaire</span>
+                </div>
+                <div class="exercise-description">Développez un quiz avec plusieurs questions, un système de score et un résultat final.</div>
+                <div class="exercise-section exercise-section--objectives">
+                    <h4><svg class="icon" aria-hidden="true" viewBox="0 0 16 16"><circle cx="8" cy="8" r="7" fill="none" stroke="currentColor" stroke-width="1.5"/><circle cx="8" cy="8" r="3"/></svg> Objectifs d'apprentissage</h4>
+                    <ul>
+                        <li>Manipuler des tableaux d'objets</li>
+                        <li>Gérer un état complexe (progression, score)</li>
+                        <li>Créer une navigation entre questions</li>
+                        <li>Afficher des résultats conditionnels</li>
+                    </ul>
+                </div>
+                <div class="exercise-section exercise-section--requirements">
+                    <h4><svg class="icon" aria-hidden="true" viewBox="0 0 16 16"><path d="M2 3h12M2 6h12M2 9h9M2 12h6" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/></svg> Fonctionnalités requises</h4>
+                    <ul>
+                        <li>Minimum 10 questions</li>
+                        <li>Choix multiples (4 réponses par question)</li>
+                        <li>Barre de progression</li>
+                        <li>Validation et feedback immédiat (vert/rouge)</li>
+                        <li>Score final avec pourcentage</li>
+                        <li>Bouton « Recommencer »</li>
+                    </ul>
+                </div>
+                <div class="exercise-section exercise-section--bonus">
+                    <h4><svg class="icon" aria-hidden="true" viewBox="0 0 16 16"><path d="M8 1l2.2 4.4L15 6.1l-3.5 3.4.8 4.9L8 12.2 3.7 14.4l.8-4.9L1 6.1l4.8-.7z" fill="currentColor"/></svg> Bonus</h4>
+                    <ul>
+                        <li>Timer par question (30 secondes)</li>
+                        <li>Catégories de questions (HTML, CSS, JS)</li>
+                        <li>Statistiques détaillées (temps moyen, etc.)</li>
+                        <li>Mode « examen » sans feedback</li>
+                    </ul>
+                </div>
+            </article>
+
+            <!-- ========== EXERCICE 7 — INTERMÉDIAIRE ========== -->
+            <article class="exercise-card reveal" data-level="intermediaire">
+                <div class="exercise-header">
+                    <div class="exercise-number" aria-hidden="true">7</div>
+                    <div class="exercise-title">
+                        <h2>Météo en temps réel</h2>
+                        <p>Intégration API + Géolocalisation</p>
+                    </div>
+                    <span class="badge-level level-intermediaire">Intermédiaire</span>
+                </div>
+                <div class="exercise-description">Affichez la météo actuelle et les prévisions en utilisant une API météo gratuite.</div>
+                <div class="exercise-section exercise-section--objectives">
+                    <h4><svg class="icon" aria-hidden="true" viewBox="0 0 16 16"><circle cx="8" cy="8" r="7" fill="none" stroke="currentColor" stroke-width="1.5"/><circle cx="8" cy="8" r="3"/></svg> Objectifs d'apprentissage</h4>
+                    <ul>
+                        <li>Faire des requêtes fetch() vers une API</li>
+                        <li>Gérer les promesses (then/catch ou async/await)</li>
+                        <li>Parser et afficher des données JSON</li>
+                        <li>Utiliser la géolocalisation du navigateur</li>
+                    </ul>
+                </div>
+                <div class="exercise-section exercise-section--requirements">
+                    <h4><svg class="icon" aria-hidden="true" viewBox="0 0 16 16"><path d="M2 3h12M2 6h12M2 9h9M2 12h6" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/></svg> Fonctionnalités requises</h4>
+                    <ul>
+                        <li>Recherche par ville</li>
+                        <li>Détection automatique de la localisation</li>
+                        <li>Affichage : température, description, icône</li>
+                        <li>Affichage : humidité, vent, pression</li>
+                        <li>Prévisions sur 5 jours</li>
+                        <li>Gestion des erreurs (ville introuvable)</li>
+                    </ul>
+                </div>
+                <div class="exercise-section exercise-section--bonus">
+                    <h4><svg class="icon" aria-hidden="true" viewBox="0 0 16 16"><path d="M8 1l2.2 4.4L15 6.1l-3.5 3.4.8 4.9L8 12.2 3.7 14.4l.8-4.9L1 6.1l4.8-.7z" fill="currentColor"/></svg> Bonus</h4>
+                    <ul>
+                        <li>Unités Celsius / Fahrenheit</li>
+                        <li>Fond dynamique selon la météo</li>
+                        <li>Graphique des températures (Chart.js)</li>
+                        <li>Villes favorites (localStorage)</li>
+                    </ul>
+                </div>
+            </article>
+
+            <!-- ========== EXERCICE 8 — INTERMÉDIAIRE ========== -->
+            <article class="exercise-card reveal" data-level="intermediaire">
+                <div class="exercise-header">
+                    <div class="exercise-number" aria-hidden="true">8</div>
+                    <div class="exercise-title">
+                        <h2>Convertisseur de devises</h2>
+                        <p>Taux de change en temps réel</p>
+                    </div>
+                    <span class="badge-level level-intermediaire">Intermédiaire</span>
+                </div>
+                <div class="exercise-description">Créez un convertisseur de devises qui récupère les taux de change actuels via API.</div>
+                <div class="exercise-section exercise-section--objectives">
+                    <h4><svg class="icon" aria-hidden="true" viewBox="0 0 16 16"><circle cx="8" cy="8" r="7" fill="none" stroke="currentColor" stroke-width="1.5"/><circle cx="8" cy="8" r="3"/></svg> Objectifs d'apprentissage</h4>
+                    <ul>
+                        <li>Intégrer une API de devises</li>
+                        <li>Calculer des conversions bidirectionnelles</li>
+                        <li>Gérer des selects dynamiques</li>
+                        <li>Formater des nombres (2 décimales)</li>
+                    </ul>
+                </div>
+                <div class="exercise-section exercise-section--requirements">
+                    <h4><svg class="icon" aria-hidden="true" viewBox="0 0 16 16"><path d="M2 3h12M2 6h12M2 9h9M2 12h6" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/></svg> Fonctionnalités requises</h4>
+                    <ul>
+                        <li>Sélection de la devise source et cible</li>
+                        <li>Input pour le montant</li>
+                        <li>Calcul automatique lors de la saisie</li>
+                        <li>Affichage du taux de change</li>
+                        <li>Support minimum : EUR, USD, GBP, JPY, CHF</li>
+                        <li>Bouton « Inverser » les devises</li>
+                    </ul>
+                </div>
+                <div class="exercise-section exercise-section--bonus">
+                    <h4><svg class="icon" aria-hidden="true" viewBox="0 0 16 16"><path d="M8 1l2.2 4.4L15 6.1l-3.5 3.4.8 4.9L8 12.2 3.7 14.4l.8-4.9L1 6.1l4.8-.7z" fill="currentColor"/></svg> Bonus</h4>
+                    <ul>
+                        <li>Historique des taux (graphique)</li>
+                        <li>Comparaison multi-devises</li>
+                        <li>Drapeaux des pays</li>
+                        <li>Mode hors ligne (cache)</li>
+                    </ul>
+                </div>
+            </article>
+
+            <!-- ========== EXERCICE 9 — INTERMÉDIAIRE ========== -->
+            <article class="exercise-card reveal" data-level="intermediaire">
+                <div class="exercise-header">
+                    <div class="exercise-number" aria-hidden="true">9</div>
+                    <div class="exercise-title">
+                        <h2>Galerie photo avec Lightbox</h2>
+                        <p>Manipulation d'images et navigation</p>
+                    </div>
+                    <span class="badge-level level-intermediaire">Intermédiaire</span>
+                </div>
+                <div class="exercise-description">Créez une galerie photo avec affichage en grille, filtres et lightbox pour agrandir les images.</div>
+                <div class="exercise-section exercise-section--objectives">
+                    <h4><svg class="icon" aria-hidden="true" viewBox="0 0 16 16"><circle cx="8" cy="8" r="7" fill="none" stroke="currentColor" stroke-width="1.5"/><circle cx="8" cy="8" r="3"/></svg> Objectifs d'apprentissage</h4>
+                    <ul>
+                        <li>Créer une grille responsive (CSS Grid / Flexbox)</li>
+                        <li>Gérer les événements clavier (Echap, flèches)</li>
+                        <li>Manipuler les classes CSS dynamiquement</li>
+                        <li>Créer des animations de transition</li>
+                    </ul>
+                </div>
+                <div class="exercise-section exercise-section--requirements">
+                    <h4><svg class="icon" aria-hidden="true" viewBox="0 0 16 16"><path d="M2 3h12M2 6h12M2 9h9M2 12h6" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/></svg> Fonctionnalités requises</h4>
+                    <ul>
+                        <li>Grille responsive d'images</li>
+                        <li>Filtres par catégorie (Paysages, Portraits, Architecture)</li>
+                        <li>Lightbox plein écran au clic</li>
+                        <li>Navigation précédent / suivant</li>
+                        <li>Fermeture via bouton ou touche Echap</li>
+                        <li>Compteur « 3/12 »</li>
+                    </ul>
+                </div>
+                <div class="exercise-section exercise-section--bonus">
+                    <h4><svg class="icon" aria-hidden="true" viewBox="0 0 16 16"><path d="M8 1l2.2 4.4L15 6.1l-3.5 3.4.8 4.9L8 12.2 3.7 14.4l.8-4.9L1 6.1l4.8-.7z" fill="currentColor"/></svg> Bonus</h4>
+                    <ul>
+                        <li>Lazy loading des images</li>
+                        <li>Diaporama automatique</li>
+                        <li>Zoom in/out sur l'image</li>
+                        <li>Animation de transition entre images</li>
+                    </ul>
+                </div>
+            </article>
+
+            <!-- ========== EXERCICE 10 — INTERMÉDIAIRE ========== -->
+            <article class="exercise-card reveal" data-level="intermediaire">
+                <div class="exercise-header">
+                    <div class="exercise-number" aria-hidden="true">10</div>
+                    <div class="exercise-title">
+                        <h2>Tableau de bord (Dashboard)</h2>
+                        <p>Visualisation de données dynamiques</p>
+                    </div>
+                    <span class="badge-level level-intermediaire">Intermédiaire</span>
+                </div>
+                <div class="exercise-description">Créez un tableau de bord interactif avec des graphiques, des statistiques et des données en temps réel.</div>
+                <div class="exercise-section exercise-section--objectives">
+                    <h4><svg class="icon" aria-hidden="true" viewBox="0 0 16 16"><circle cx="8" cy="8" r="7" fill="none" stroke="currentColor" stroke-width="1.5"/><circle cx="8" cy="8" r="3"/></svg> Objectifs d'apprentissage</h4>
+                    <ul>
+                        <li>Utiliser Chart.js ou une bibliothèque de graphiques</li>
+                        <li>Organiser des données complexes</li>
+                        <li>Créer des composants réutilisables</li>
+                        <li>Mettre à jour des données en temps réel</li>
+                    </ul>
+                </div>
+                <div class="exercise-section exercise-section--requirements">
+                    <h4><svg class="icon" aria-hidden="true" viewBox="0 0 16 16"><path d="M2 3h12M2 6h12M2 9h9M2 12h6" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/></svg> Fonctionnalités requises</h4>
+                    <ul>
+                        <li>Cartes de statistiques (KPI)</li>
+                        <li>Graphique en barres</li>
+                        <li>Graphique en courbes</li>
+                        <li>Graphique en camembert/donut</li>
+                        <li>Tableau de données triable</li>
+                        <li>Mise à jour automatique simulée</li>
+                    </ul>
+                </div>
+                <div class="exercise-section exercise-section--bonus">
+                    <h4><svg class="icon" aria-hidden="true" viewBox="0 0 16 16"><path d="M8 1l2.2 4.4L15 6.1l-3.5 3.4.8 4.9L8 12.2 3.7 14.4l.8-4.9L1 6.1l4.8-.7z" fill="currentColor"/></svg> Bonus</h4>
+                    <ul>
+                        <li>Filtres par période (jour, semaine, mois)</li>
+                        <li>Export CSV des données</li>
+                        <li>Mode sombre / clair</li>
+                        <li>Responsive avec réorganisation des widgets</li>
+                    </ul>
+                </div>
+            </article>
+
+            <!-- ========== EXERCICE 11 — AVANCÉ ========== -->
+            <article class="exercise-card reveal" data-level="avance">
+                <div class="exercise-header">
+                    <div class="exercise-number" aria-hidden="true">11</div>
+                    <div class="exercise-title">
+                        <h2>Jeu du Morpion (Tic-Tac-Toe)</h2>
+                        <p>Logique de jeu et IA basique</p>
+                    </div>
+                    <span class="badge-level level-avance">Avancé</span>
+                </div>
+                <div class="exercise-description">Développez le jeu du morpion avec un mode 2 joueurs et un mode contre l'ordinateur.</div>
+                <div class="exercise-section exercise-section--objectives">
+                    <h4><svg class="icon" aria-hidden="true" viewBox="0 0 16 16"><circle cx="8" cy="8" r="7" fill="none" stroke="currentColor" stroke-width="1.5"/><circle cx="8" cy="8" r="3"/></svg> Objectifs d'apprentissage</h4>
+                    <ul>
+                        <li>Gérer un tableau 2D</li>
+                        <li>Détecter les conditions de victoire</li>
+                        <li>Implémenter une IA basique (Minimax)</li>
+                        <li>Gérer les tours de jeu</li>
+                    </ul>
+                </div>
+                <div class="exercise-section exercise-section--requirements">
+                    <h4><svg class="icon" aria-hidden="true" viewBox="0 0 16 16"><path d="M2 3h12M2 6h12M2 9h9M2 12h6" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/></svg> Fonctionnalités requises</h4>
+                    <ul>
+                        <li>Grille de jeu 3×3 cliquable</li>
+                        <li>Alternance X et O</li>
+                        <li>Détection victoire / match nul</li>
+                        <li>Mode 2 joueurs</li>
+                        <li>Mode vs ordinateur</li>
+                        <li>Bouton « Nouvelle partie »</li>
+                        <li>Score des parties</li>
+                    </ul>
+                </div>
+                <div class="exercise-section exercise-section--bonus">
+                    <h4><svg class="icon" aria-hidden="true" viewBox="0 0 16 16"><path d="M8 1l2.2 4.4L15 6.1l-3.5 3.4.8 4.9L8 12.2 3.7 14.4l.8-4.9L1 6.1l4.8-.7z" fill="currentColor"/></svg> Bonus</h4>
+                    <ul>
+                        <li>IA imbattable (algorithme Minimax)</li>
+                        <li>Niveaux de difficulté</li>
+                        <li>Animations sur les cases</li>
+                        <li>Ligne de victoire animée</li>
+                    </ul>
+                </div>
+            </article>
+
+            <!-- ========== EXERCICE 12 — AVANCÉ ========== -->
+            <article class="exercise-card reveal" data-level="avance">
+                <div class="exercise-header">
+                    <div class="exercise-number" aria-hidden="true">12</div>
+                    <div class="exercise-title">
+                        <h2>Éditeur de texte riche</h2>
+                        <p>WYSIWYG avec execCommand ou contentEditable</p>
+                    </div>
+                    <span class="badge-level level-avance">Avancé</span>
+                </div>
+                <div class="exercise-description">Créez un éditeur de texte riche avec formatage, images et export.</div>
+                <div class="exercise-section exercise-section--objectives">
+                    <h4><svg class="icon" aria-hidden="true" viewBox="0 0 16 16"><circle cx="8" cy="8" r="7" fill="none" stroke="currentColor" stroke-width="1.5"/><circle cx="8" cy="8" r="3"/></svg> Objectifs d'apprentissage</h4>
+                    <ul>
+                        <li>Utiliser contentEditable et execCommand</li>
+                        <li>Gérer la sélection de texte (Selection API)</li>
+                        <li>Manipuler des fichiers (File API)</li>
+                        <li>Exporter en HTML et Markdown</li>
+                    </ul>
+                </div>
+                <div class="exercise-section exercise-section--requirements">
+                    <h4><svg class="icon" aria-hidden="true" viewBox="0 0 16 16"><path d="M2 3h12M2 6h12M2 9h9M2 12h6" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/></svg> Fonctionnalités requises</h4>
+                    <ul>
+                        <li>Barre d'outils : Gras, Italique, Souligné</li>
+                        <li>Titres (H1, H2, H3)</li>
+                        <li>Listes (ordonnées et non-ordonnées)</li>
+                        <li>Insertion de liens</li>
+                        <li>Insertion d'images (URL ou upload)</li>
+                        <li>Bouton « Exporter en HTML »</li>
+                    </ul>
+                </div>
+                <div class="exercise-section exercise-section--bonus">
+                    <h4><svg class="icon" aria-hidden="true" viewBox="0 0 16 16"><path d="M8 1l2.2 4.4L15 6.1l-3.5 3.4.8 4.9L8 12.2 3.7 14.4l.8-4.9L1 6.1l4.8-.7z" fill="currentColor"/></svg> Bonus</h4>
+                    <ul>
+                        <li>Compteur de mots et de caractères</li>
+                        <li>Mode Markdown live preview</li>
+                        <li>Annuler/Rétablir (Ctrl+Z / Ctrl+Y)</li>
+                        <li>Sauvegarde automatique</li>
+                    </ul>
+                </div>
+            </article>
+
+            <!-- ========== EXERCICE 13 — AVANCÉ ========== -->
+            <article class="exercise-card reveal" data-level="avance">
+                <div class="exercise-header">
+                    <div class="exercise-number" aria-hidden="true">13</div>
+                    <div class="exercise-title">
+                        <h2>Application de notes (type Notion)</h2>
+                        <p>Drag &amp; Drop, catégories et recherche</p>
+                    </div>
+                    <span class="badge-level level-avance">Avancé</span>
+                </div>
+                <div class="exercise-description">Développez une application de prise de notes complète avec organisation par dossiers.</div>
+                <div class="exercise-section exercise-section--objectives">
+                    <h4><svg class="icon" aria-hidden="true" viewBox="0 0 16 16"><circle cx="8" cy="8" r="7" fill="none" stroke="currentColor" stroke-width="1.5"/><circle cx="8" cy="8" r="3"/></svg> Objectifs d'apprentissage</h4>
+                    <ul>
+                        <li>Implémenter le Drag &amp; Drop API</li>
+                        <li>Gérer une structure de données arborescente</li>
+                        <li>Créer un système CRUD complet</li>
+                        <li>Implémenter une recherche full-text</li>
+                    </ul>
+                </div>
+                <div class="exercise-section exercise-section--requirements">
+                    <h4><svg class="icon" aria-hidden="true" viewBox="0 0 16 16"><path d="M2 3h12M2 6h12M2 9h9M2 12h6" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/></svg> Fonctionnalités requises</h4>
+                    <ul>
+                        <li>Créer, modifier, supprimer des notes</li>
+                        <li>Organisation par dossiers/catégories</li>
+                        <li>Drag &amp; Drop pour réorganiser</li>
+                        <li>Barre de recherche avec filtres</li>
+                        <li>Markdown pour le contenu</li>
+                        <li>Sauvegarde localStorage</li>
+                    </ul>
+                </div>
+                <div class="exercise-section exercise-section--bonus">
+                    <h4><svg class="icon" aria-hidden="true" viewBox="0 0 16 16"><path d="M8 1l2.2 4.4L15 6.1l-3.5 3.4.8 4.9L8 12.2 3.7 14.4l.8-4.9L1 6.1l4.8-.7z" fill="currentColor"/></svg> Bonus</h4>
+                    <ul>
+                        <li>Tags colorés sur les notes</li>
+                        <li>Mode Kanban (colonnes)</li>
+                        <li>Export/Import JSON</li>
+                        <li>Raccourcis clavier (Ctrl+N, Ctrl+S)</li>
+                    </ul>
+                </div>
+            </article>
+
+            <!-- ========== EXERCICE 14 — OPÉRATIONNEL ========== -->
+            <article class="exercise-card reveal" data-level="operationnel">
+                <div class="exercise-header">
+                    <div class="exercise-number" aria-hidden="true">14</div>
+                    <div class="exercise-title">
+                        <h2>E-commerce complet</h2>
+                        <p>Boutique en ligne avec panier et paiement</p>
+                    </div>
+                    <span class="badge-level level-operationnel">Opérationnel</span>
+                </div>
+                <div class="exercise-description">Créez une boutique en ligne complète avec catalogue, panier, et simulation de paiement.</div>
+                <div class="exercise-section exercise-section--objectives">
+                    <h4><svg class="icon" aria-hidden="true" viewBox="0 0 16 16"><circle cx="8" cy="8" r="7" fill="none" stroke="currentColor" stroke-width="1.5"/><circle cx="8" cy="8" r="3"/></svg> Objectifs d'apprentissage</h4>
+                    <ul>
+                        <li>Gérer un état applicatif complexe</li>
+                        <li>Créer un système de panier fonctionnel</li>
+                        <li>Implémenter des filtres et du tri</li>
+                        <li>Valider un formulaire multi-étapes</li>
+                    </ul>
+                </div>
+                <div class="exercise-section exercise-section--requirements">
+                    <h4><svg class="icon" aria-hidden="true" viewBox="0 0 16 16"><path d="M2 3h12M2 6h12M2 9h9M2 12h6" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/></svg> Fonctionnalités requises</h4>
+                    <ul>
+                        <li>Catalogue avec minimum 12 produits</li>
+                        <li>Filtres par catégorie, prix, note</li>
+                        <li>Tri (prix croissant/décroissant, popularité)</li>
+                        <li>Fiche produit détaillée</li>
+                        <li>Panier avec quantités modifiables</li>
+                        <li>Formulaire de commande (livraison + paiement)</li>
+                        <li>Récapitulatif et confirmation</li>
+                    </ul>
+                </div>
+                <div class="exercise-section exercise-section--bonus">
+                    <h4><svg class="icon" aria-hidden="true" viewBox="0 0 16 16"><path d="M8 1l2.2 4.4L15 6.1l-3.5 3.4.8 4.9L8 12.2 3.7 14.4l.8-4.9L1 6.1l4.8-.7z" fill="currentColor"/></svg> Bonus</h4>
+                    <ul>
+                        <li>Système de favoris (wishlist)</li>
+                        <li>Codes promo</li>
+                        <li>Avis et notes sur les produits</li>
+                        <li>Historique des commandes</li>
+                    </ul>
+                </div>
+            </article>
+
+            <!-- ========== EXERCICE 15 — OPÉRATIONNEL ========== -->
+            <article class="exercise-card reveal" data-level="operationnel">
+                <div class="exercise-header">
+                    <div class="exercise-number" aria-hidden="true">15</div>
+                    <div class="exercise-title">
+                        <h2>Portfolio professionnel complet</h2>
+                        <p>Projet final : Site vitrine moderne full-featured</p>
+                    </div>
+                    <span class="badge-level level-operationnel">Opérationnel</span>
+                </div>
+                <div class="exercise-description">Créez votre portfolio professionnel complet en intégrant TOUTES les compétences acquises.</div>
+                <div class="exercise-section exercise-section--objectives">
+                    <h4><svg class="icon" aria-hidden="true" viewBox="0 0 16 16"><circle cx="8" cy="8" r="7" fill="none" stroke="currentColor" stroke-width="1.5"/><circle cx="8" cy="8" r="3"/></svg> Objectifs d'apprentissage</h4>
+                    <ul>
+                        <li>Synthétiser toutes les compétences JavaScript</li>
+                        <li>Créer un projet portfolio-ready</li>
+                        <li>Optimiser les performances (Lighthouse 100 %)</li>
+                        <li>Déployer en ligne (GitHub Pages, Netlify, Vercel)</li>
+                    </ul>
+                </div>
+                <div class="exercise-section exercise-section--requirements">
+                    <h4><svg class="icon" aria-hidden="true" viewBox="0 0 16 16"><path d="M2 3h12M2 6h12M2 9h9M2 12h6" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/></svg> Fonctionnalités obligatoires</h4>
+                    <ul>
+                        <li><strong>Navbar responsive</strong> avec menu burger mobile</li>
+                        <li><strong>Section Hero</strong> avec animations</li>
+                        <li><strong>Section Compétences</strong> avec barres de progression animées</li>
+                        <li><strong>Section Projets</strong> avec filtres par catégorie</li>
+                        <li><strong>Galerie</strong> avec lightbox</li>
+                        <li><strong>Formulaire de contact</strong> validé en temps réel</li>
+                        <li><strong>Mode sombre/clair</strong></li>
+                        <li><strong>Scroll animations</strong> (fade in, slide up)</li>
+                        <li><strong>Bouton scroll to top</strong></li>
+                        <li><strong>Footer</strong> avec liens sociaux</li>
+                    </ul>
+                </div>
+                <div class="exercise-section exercise-section--bonus">
+                    <h4><svg class="icon" aria-hidden="true" viewBox="0 0 16 16"><path d="M8 1l2.2 4.4L15 6.1l-3.5 3.4.8 4.9L8 12.2 3.7 14.4l.8-4.9L1 6.1l4.8-.7z" fill="currentColor"/></svg> Bonus (pour se démarquer)</h4>
+                    <ul>
+                        <li><strong>Blog dynamique</strong> avec fetch d'articles</li>
+                        <li><strong>Multilingue</strong> (FR/EN)</li>
+                        <li><strong>Animations avancées</strong> (GSAP, AOS)</li>
+                        <li><strong>PWA</strong> (Progressive Web App)</li>
+                        <li><strong>Score Lighthouse 100 %</strong> sur les 4 catégories</li>
+                        <li><strong>CV téléchargeable</strong> en PDF</li>
+                        <li><strong>Compteur de visiteurs</strong></li>
+                        <li><strong>Testimonials slider</strong> automatique</li>
+                    </ul>
+                </div>
+            </article>
+
+        </main>
+
+    </div>
+
+    <!-- Footer -->
+    <footer>
+        <p>🎓 Formation BLOCKCHAIN 2026 — MODE 83 Draguignan</p>
+        <p style="font-size:.9rem;margin-top:.5rem">Créé par Jean-Claude Lugo avec ❤️ et JavaScript 📝</p>
+    </footer>
+
+    <!-- Bouton Retour Haut -->
+    <button
+        class="elevator-top"
+        id="elevatorTop"
+        aria-label="Retour en haut de la page"
+        type="button"
+    >
+        <svg class="icon-arrow" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 4l-8 8h5v8h6v-8h5z"/></svg>
+    </button>
+
+    <script>
+    /* =====================================================
+       ANIMATIONS AU SCROLL — IntersectionObserver
+       =====================================================
+       Les éléments .reveal démarrent avec transform:translateY(30px)
+       mais sont TOUJOURS visibles (opacity: 1 garanti).
+       L'observer ajoute .revealed qui remet translateY(0).
+       ===================================================== */
+    (function () {
+        if ('IntersectionObserver' in window) {
+            var observer = new IntersectionObserver(function (entries) {
+                entries.forEach(function (entry) {
+                    if (entry.isIntersecting) {
+                        entry.target.classList.add('revealed');
+                        observer.unobserve(entry.target);
+                    }
+                });
+            }, { threshold: 0.1 });
+
+            document.querySelectorAll('.reveal').forEach(function (el) {
+                observer.observe(el);
+            });
+        } else {
+            /* Fallback : tout visible immédiatement */
+            document.querySelectorAll('.reveal').forEach(function (el) {
+                el.classList.add('revealed');
+            });
+        }
+    })();
+
+    /* =====================================================
+       FILTRAGE PAR NIVEAU
+       ===================================================== */
+    (function () {
+        var navLinks = document.querySelectorAll('.nav-link');
+        var exercises = document.querySelectorAll('.exercise-card');
+
+        navLinks.forEach(function (btn) {
+            btn.addEventListener('click', function () {
+                navLinks.forEach(function (b) { b.setAttribute('aria-current', 'false'); });
+                btn.setAttribute('aria-current', 'true');
+
+                var filter = btn.getAttribute('data-filter');
+
+                exercises.forEach(function (card) {
+                    if (filter === 'tous') {
+                        card.style.display = '';
+                    } else {
+                        card.style.display = card.getAttribute('data-level') === filter ? '' : 'none';
+                    }
+                });
+
+                setTimeout(function () {
+                    var first = document.querySelector('.exercise-card:not([style*="display: none"])');
+                    if (first) first.scrollIntoView({ behavior: 'smooth', block: 'start' });
+                }, 80);
+            });
+        });
+
+        /* =====================================================
+           BOUTON RETOUR HAUT — Audio lazy-loaded au 1er clic
+           ===================================================== */
+        var elevatorBtn = document.getElementById('elevatorTop');
+        var startSound = null;
+        var endSound = null;
+        var audioLoaded = false;
+
+        function loadAudio() {
+            if (audioLoaded) return;
+            audioLoaded = true;
+            startSound = new Audio('audios/son-depart2.mp3');
+            endSound = new Audio('audios/son-arrivee2.mp3');
+        }
+
+        window.addEventListener('scroll', function () {
+            if (window.scrollY > 500) {
+                elevatorBtn.classList.add('visible');
+            } else {
+                elevatorBtn.classList.remove('visible');
+            }
+        }, { passive: true });
+
+        elevatorBtn.addEventListener('click', function () {
+            loadAudio();
+
+            if (startSound) {
+                startSound.currentTime = 0;
+                startSound.volume = 1;
+                startSound.play().catch(function () {});
+            }
+
+            var scrollDuration = 550;
+            var start = window.scrollY;
+            var startTime = performance.now();
+
+            function easeInOutExpo(t) {
+                if (t === 0) return 0;
+                if (t === 1) return 1;
+                return t < 0.5
+                    ? Math.pow(2, 20 * t - 10) / 2
+                    : (2 - Math.pow(2, -20 * t + 10)) / 2;
+            }
+
+            function scrollStep(currentTime) {
+                var elapsed = currentTime - startTime;
+                var progress = Math.min(elapsed / scrollDuration, 1);
+                window.scrollTo(0, start * (1 - easeInOutExpo(progress)));
+
+                if (progress < 1) {
+                    requestAnimationFrame(scrollStep);
+                } else {
+                    setTimeout(function () {
+                        if (endSound) {
+                            endSound.currentTime = 0;
+                            endSound.volume = 1;
+                            endSound.play().catch(function () {});
+                        }
+                    }, 1000);
+                }
+            }
+
+            requestAnimationFrame(scrollStep);
+        });
+    })();
+    </script>
+</body>
+</html>
